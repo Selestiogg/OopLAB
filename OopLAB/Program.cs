@@ -1,4 +1,5 @@
 using System;
+using OopLAB.Labs.Lab4;
 
 namespace HospitalSystem
 {
@@ -9,6 +10,7 @@ namespace HospitalSystem
             Lab1Demo.Run();
             Lab2Demo.Run();
             Lab3Demo.Run();
+            Lab4Demo.Run();
         }
     }
 }
