@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using OopLAB.Labs.Lab4.Task_2_4_1;
-using OopLAB.Labs.Lab4.Task_2_4_2;
-using OopLAB.Labs.Lab4.Task_2_4_3;
+using OopLAB.Labs.Lab4.HospitalSystem;
 
 namespace OopLAB.Labs.Lab4
 {
@@ -132,34 +130,34 @@ namespace OopLAB.Labs.Lab4
             Console.WriteLine("=== Множественная реализация интерфейсов ===\n");
 
             Console.WriteLine("--- Surgery через разные интерфейсы ---");
-            var surgery = new Task_2_4_2.Surgery("SRG001", "PAT002", "Аппендэктомия");
+            var surgery = new Surgery("SRG001", "PAT002", "Аппендэктомия");
 
-            Task_2_4_2.ISchedulable schedulable = surgery;
+            ISchedulable schedulable = surgery;
             schedulable.Schedule(DateTime.Now.AddDays(3), "OR-2");
 
-            Task_2_4_2.IApprovable approvable = surgery;
+            IApprovable approvable = surgery;
             approvable.RequestApproval("DOC-chief");
 
-            Task_2_4_2.IBillable billable = surgery;
+            IBillable billable = surgery;
             Console.WriteLine($"Стоимость: {billable.CalculateCost():C}");
             Console.WriteLine();
 
             // Демонстрация полиморфизма через List<IBillable>
             Console.WriteLine("--- Полиморфизм: List<IBillable> ---");
-            var billableList = new List<Task_2_4_2.IBillable>();
+            var billableList = new List<IBillable>();
 
-            var patient = new Task_2_4_2.PatientConsultation("PAT003", "Иван");
+            var patient = new PatientConsultation("PAT003", "Иван");
             patient.AddProcedure("Консультация", 1500);
             patient.AddProcedure("УЗИ", 2000);
             billableList.Add(patient);
 
-            var surgery2 = new Task_2_4_2.Surgery("SRG002", "PAT004", "Операция");
+            var surgery2 = new Surgery("SRG002", "PAT004", "Операция");
             billableList.Add(surgery2);
 
-            var consultation = new Task_2_4_2.Consultation("CONS001", "DOC-cardio", "PAT005");
+            var consultation = new Consultation("CONS001", "DOC-cardio", "PAT005");
             billableList.Add(consultation);
 
-            var icuBed = new Task_2_4_2.ICUBed(301);
+            var icuBed = new ICUBed(301);
             billableList.Add(icuBed);
 
             Console.WriteLine("Расчёт стоимости для всех сущностей:");
@@ -171,13 +169,13 @@ namespace OopLAB.Labs.Lab4
 
             // Явная реализация интерфейсов
             Console.WriteLine("--- Явная реализация интерфейсов (EmergencyProcedure) ---");
-            var emergency = new Task_2_4_2.EmergencyProcedure("EMRG001", "PAT006");
+            var emergency = new EmergencyProcedure("EMRG001", "PAT006");
 
-            Task_2_4_2.ISchedulable schedulable2 = emergency;
+            ISchedulable schedulable2 = emergency;
             Console.WriteLine("Вызов ISchedulable.Schedule() - немедленное назначение:");
             schedulable2.Schedule(DateTime.Now.AddHours(1), "ER-1");
 
-            Task_2_4_2.IPrioritized prioritized = emergency;
+            IPrioritized prioritized = emergency;
             Console.WriteLine("Вызов IPrioritized.Schedule() - по приоритету:");
             prioritized.Schedule(1);
             Console.WriteLine();

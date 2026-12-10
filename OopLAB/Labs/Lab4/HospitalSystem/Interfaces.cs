@@ -1,8 +1,57 @@
 using System;
 using System.Collections.Generic;
 
-namespace OopLAB.Labs.Lab4.Task_2_4_2
+namespace OopLAB.Labs.Lab4.HospitalSystem
 {
+    // ===== УРОВЕНЬ 1: БАЗОВЫЕ ИНТЕРФЕЙСЫ =====
+
+    /// <summary>
+    /// Интерфейс идентификации
+    /// </summary>
+    public interface IIdentifiable
+    {
+        string Id { get; }
+    }
+
+    /// <summary>
+    /// Интерфейс аудита
+    /// </summary>
+    public interface IAuditable
+    {
+        DateTime CreatedAt { get; }
+        DateTime ModifiedAt { get; }
+        void RecordChange(string user, string action);
+    }
+
+    /// <summary>
+    /// Интерфейс валидации
+    /// </summary>
+    public interface IValidatable
+    {
+        bool Validate();
+        List<string> GetValidationErrors();
+    }
+
+    /// <summary>
+    /// Интерфейс персистентности
+    /// </summary>
+    public interface IPersistable
+    {
+        bool Save();
+        bool Delete();
+        void Load(string id);
+    }
+
+    /// <summary>
+    /// Объединённый интерфейс медицинской сущности
+    /// </summary>
+    public interface IMedicalEntity : IIdentifiable, IAuditable
+    {
+        // Наследует IIdentifiable и IAuditable
+    }
+
+    // ===== УРОВЕНЬ 2: ОПЕРАЦИОННЫЕ ИНТЕРФЕЙСЫ =====
+
     /// <summary>
     /// Интерфейс для расписания
     /// </summary>

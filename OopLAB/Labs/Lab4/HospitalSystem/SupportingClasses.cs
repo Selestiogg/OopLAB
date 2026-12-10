@@ -1,6 +1,7 @@
 using System;
+using System.Collections.Generic;
 
-namespace OopLAB.Labs.Lab4.Task_2_4_2
+namespace OopLAB.Labs.Lab4.HospitalSystem
 {
     /// <summary>
     /// Класс для хранения информации о временном слоте
@@ -52,6 +53,25 @@ namespace OopLAB.Labs.Lab4.Task_2_4_2
         public override string ToString()
         {
             return $"Рецепт {PrescriptionId}: {Medication} для пациента {PatientId}";
+        }
+    }
+
+    /// <summary>
+    /// Класс для лечения
+    /// </summary>
+    public class Treatment
+    {
+        public string TreatmentId { get; set; }
+        public string PatientId { get; set; }
+        public string TreatmentType { get; set; }
+        public DateTime ScheduledDate { get; set; }
+
+        public Treatment(string patientId, string treatmentType)
+        {
+            TreatmentId = $"TRT-{Guid.NewGuid().ToString().Substring(0, 8)}";
+            PatientId = patientId;
+            TreatmentType = treatmentType;
+            ScheduledDate = DateTime.Now.AddDays(1);
         }
     }
 }
