@@ -4,9 +4,9 @@ using System.Collections.Generic;
 namespace OopLAB.Labs.Lab4.Task_2_4_2
 {
     /// <summary>
-    /// Класс пациента, реализующий множественные интерфейсы
+    /// Класс пациента для консультаций, реализующий множественные интерфейсы
     /// </summary>
-    public class Patient : ISchedulable, IBillable, INotifiable
+    public class PatientConsultation : ISchedulable, IBillable, INotifiable
     {
         private string _patientId;
         private string _name;
@@ -14,7 +14,7 @@ namespace OopLAB.Labs.Lab4.Task_2_4_2
         private List<Procedure> _procedures;
         private List<string> _notifications;
 
-        public Patient(string patientId, string name)
+        public PatientConsultation(string patientId, string name)
         {
             _patientId = patientId;
             _name = name;

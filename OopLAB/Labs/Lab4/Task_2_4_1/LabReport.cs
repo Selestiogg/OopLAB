@@ -70,7 +70,7 @@ namespace OopLAB.Labs.Lab4.Task_2_4_1
 
         protected override DateTime CalculateValidity()
         {
-            return DateTime.Now.AddYears(1);
+            return DateTime.Now.AddMonths(6);
         }
 
         public void AddTestResult(string testName, string result)
